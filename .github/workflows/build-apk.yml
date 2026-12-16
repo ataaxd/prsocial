@@ -26,6 +26,15 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Check Flutter
+        run: flutter doctor -v
+
+      - name: Generate Android platform
+        run: flutter create --platforms=android .
+
+      - name: Clean project
+        run: flutter clean
+
       - name: Install dependencies
         run: flutter pub get
 
